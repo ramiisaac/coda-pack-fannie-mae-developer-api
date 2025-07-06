@@ -1,0 +1,253 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Loan Limits API",
+    "description": "This API contains data for Loan limits for US territories and counties."
+  },
+  "servers": [
+    {
+      "url": "https://api.fanniemae.com"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Loan Limits API",
+      "description": "Loan limits for US territories and counties."
+    }
+  ],
+  "paths": {
+    "/v1/loan-limits/all": {
+      "get": {
+        "tags": [
+          "Loan Limits API"
+        ],
+        "summary": "Get loan limits for all US counties, county equivalents, and territories with a single data vend.",
+        "operationId": "getAllLoanLimits",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LoanLimits"
+                  }
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LoanLimits"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Unable to find all loan limits data "
+          },
+          "500": {
+            "description": "An error occurred while getting the loan limits data."
+          }
+        }
+      }
+    },
+    "/v1/loan-limits/historical/{year}": {
+      "get": {
+        "tags": [
+          "Loan Limits API"
+        ],
+        "summary": "Get historical loan limits for all US counties, county equivalents, and territories by calendar year.",
+        "description": "Historical calendar years provided are from 2009 to 2019.  All US counties, county equivalents, and territories for the selected historical calendar year will be provided in a single vend.",
+        "operationId": "getHistoricalLimits",
+        "parameters": [
+          {
+            "name": "year",
+            "in": "path",
+            "description": "The year is expected in the format YYYY.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LoanLimits"
+                  }
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LoanLimits"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Unable to find loan limits for {year}."
+          },
+          "500": {
+            "description": "An error occurred while getting loan limits data."
+          }
+        }
+      }
+    },
+    "/v1/loan-limits/state/{state}/county/{county}": {
+      "get": {
+        "tags": [
+          "Loan Limits API"
+        ],
+        "summary": "Get loan limits for a US territory and county.",
+        "operationId": "getLimitsForCounty",
+        "parameters": [
+          {
+            "name": "state",
+            "in": "path",
+            "description": "The two-letter state abbreviation of the state in which the county is located. e.g. VA ",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "county",
+            "in": "path",
+            "description": "The name of the county or county equivalent for which loan limits are being sought e.g. Arlington or Orleans",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LoanLimits"
+                  }
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LoanLimits"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Unable to find loan limits for {state}/{county}."
+          },
+          "500": {
+            "description": "An error occurred while getting loan limits data."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "LoanLimits": {
+        "type": "object",
+        "properties": {
+          "loanLimit": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LoanLimit"
+            }
+          }
+        }
+      },
+      "Issuer": {
+        "type": "object",
+        "properties": {
+          "issuerType": {
+            "type": "string"
+          },
+          "oneUnitLimit": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "twoUnitLimit": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "threeUnitLimit": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fourUnitLimit": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "LoanLimit": {
+        "type": "object",
+        "properties": {
+          "stateCode": {
+            "type": "string"
+          },
+          "countyName": {
+            "type": "string"
+          },
+          "reportingYear": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "cbsaNumber": {
+            "type": "string"
+          },
+          "fipsCode": {
+            "type": "string"
+          },
+          "issuers": {
+            "type": "array",
+            "xml": {
+              "wrapped": true
+            },
+            "items": {
+              "$ref": "#/components/schemas/Issuer"
+            }
+          }
+        },
+        "xml": {
+          "name": "LoanLimit"
+        }
+      }
+    }
+  }
+}

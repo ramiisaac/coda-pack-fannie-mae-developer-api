@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "commonjs",
+    "lib": ["es2020"],
+    "allowJs": true,
+    "checkJs": false,
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "outDir": "dist"
+  },
+  "include": ["src/**/*"],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "build",
+    "**/*.config.js",
+    ".gitignore",
+    ".prettierrc",
+    "eslint.config.js",
+    ".coda-pack.json",
+    ".cursorignore",
+    ".coda.json",
+    "package.json",
+    "tsconfig.json"
+  ]
+}
