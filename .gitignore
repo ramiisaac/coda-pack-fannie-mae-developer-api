@@ -1,38 +1,73 @@
-# Node modules
-node_modules/
+# Coda Platform
 
-# Build output
+.coda.json
+.coda-credentials.json
+.coda
+
+# Dependency directories should not be committed
+
+node_modules/
+bower_components/
+jspm_packages/
+web_modules/
+
+# Build & Output
+
 dist/
 build/
+out/
+coverage/
+.nyc_output/
+artifacts/
+_upload_build/
+*.tsbuildinfo
+.pnpm_install/
 
 # Logs
-logs
+
+logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
 
-# Environment variables
+# Environment Variables
+
 .env
+.env.local
 .env.*.local
+.npmrc
 
-# IDEs and editors
-.vscode/
+# OS & Editor Specific
+
+.DS_Store
+Thumbs.db
 .idea/
+.vscode/
+*.suo
+*.swp
+*.swo
 *.sublime-project
 *.sublime-workspace
 
-# Coda Pack specific
-packs/build/
-ignore/
-.packignore
+# Framework & Tool Cache
 
-# Coda
-.coda-pack.json
-.coda.json
-.DS_Store
+.cache/
+.eslintcache
+.prettiercache
+.parcel-cache
+.next/
+.nuxt/
+.docusaurus/
+.vuepress/
+.serverless/
+.fusebox/
+.turbo/
 
-.DS_Store
+# Lockfiles
 
-_upload_build/
-*/_upload_build/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
