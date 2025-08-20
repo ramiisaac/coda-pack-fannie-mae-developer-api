@@ -1,7 +1,10 @@
 {
-  "name": "fanniemae-coda-pack",
+  "name": "coda-fannie-mae-developer-api",
   "version": "1.0.0",
-  "main": "dist/pack.js",
+  "description": "A Coda Pack for the Fannie Mae Developer API with advanced features for property data and mission score analysis",
+  "author": "Rami Isaac <https://github.com/ramiisaac>",
+  "license": "ISC",
+  "main": "src/pack.ts",
   "type": "commonjs",
   "scripts": {
     "build": "mkdir -p dist && coda build src/pack.ts -o dist/pack.js --intermediateOutputDirectory ./dist/pack.js/intermediate",
@@ -9,9 +12,6 @@
     "deploy": "coda upload dist/pack.js",
     "lint": "eslint src/**/*"
   },
-  "author": "",
-  "license": "ISC",
-  "description": "",
   "dependencies": {
     "@esri/arcgis-rest-demographics": "^4.0.3",
     "@esri/arcgis-rest-feature-service": "^4.0.6",
@@ -55,5 +55,5 @@
     "typescript": "^5.2.2",
     "typescript-eslint": "^8.14.0"
   },
-  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
+  "packageManager": "pnpm@9.12.3"
 }

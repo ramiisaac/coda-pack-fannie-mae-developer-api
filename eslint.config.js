@@ -1,44 +1,39 @@
-import globals from "globals";
-import js from "@eslint/js";
-import tsPlugin from "@typescript-eslint/eslint-plugin";
-import tsParser from "@typescript-eslint/parser";
+const js = require('@eslint/js');
 
-export default [
-  // Base JavaScript configuration
+module.exports = [
   {
-    files: ["src/**/*.{js,mjs,cjs}"],
     languageOptions: {
-      sourceType: "module",
-      ecmaVersion: 2020,
       globals: {
-        ...globals.browser,
-        ...globals.node,
+        require: 'readonly',
+        module: 'readonly',
+        exports: 'readonly',
+        __dirname: 'readonly',
+        __filename: 'readonly',
+        console: 'readonly',
+        process: 'readonly',
+        Buffer: 'readonly',
+        global: 'readonly',
       },
     },
-    ...js.configs.recommended,
   },
-
-  // TypeScript configuration
+  js.configs.recommended,
   {
-    files: ["src/**/*.{ts,tsx}"],
+    files: ['**/*.ts'],
     languageOptions: {
-      parser: tsParser,
+      parser: require('@typescript-eslint/parser'),
       parserOptions: {
-        ecmaVersion: 2020,
-        sourceType: "module",
-        tsconfigRootDir: ".",
-        project: ["./tsconfig.json"],
-      },
-      globals: {
-        ...globals.browser,
-        ...globals.node,
+        ecmaVersion: 2022,
+        sourceType: 'module',
       },
     },
     plugins: {
-      "@typescript-eslint": tsPlugin,
+      '@typescript-eslint': require('@typescript-eslint/eslint-plugin'),
     },
     rules: {
-      ...tsPlugin.configs["recommended"].rules,
+      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+      '@typescript-eslint/no-explicit-any': 'warn',
+      'no-console': 'warn',
+      'no-undef': 'off', // TypeScript handles this
     },
   },
 ];
