@@ -10,7 +10,10 @@
     "build": "mkdir -p dist && coda build src/pack.ts -o dist/pack.js --intermediateOutputDirectory ./dist/pack.js/intermediate",
     "validate": "coda validate src/pack.ts",
     "deploy": "coda upload dist/pack.js",
-    "lint": "eslint src/**/*"
+    "test": "mocha --require ts-node/register test/**/*.ts",
+    "lint": "eslint src/**/*",
+    "lint:fix": "eslint src/**/* --fix",
+    "format": "prettier --write 'src/**/*.{ts,tsx,js,jsx,json,md}'"
   },
   "dependencies": {
     "@esri/arcgis-rest-demographics": "^4.0.3",
