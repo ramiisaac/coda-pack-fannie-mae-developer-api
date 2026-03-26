@@ -1,116 +1,126 @@
-# Coda Fannie Mae Developer API Pack
+# Fannie Mae Developer API
 
-An advanced Coda Pack that provides comprehensive integration with the Fannie Mae Developer API suite. This pack is designed for mortgage professionals, data scientists, and developers who need to access a wide range of housing finance data, including property details, mission-driven lending scores, and income/loan limits, directly within their Coda documents.
+A Coda Pack for the Fannie Mae Developer API with advanced features for property data and mission score analysis
 
-## Features
+## Status
 
-This pack integrates multiple Fannie Mae Developer APIs into a single, powerful toolset.
+This repository should be treated as an implementation under active maintenance.
 
-### Property Data API
+Validate the current formulas, outputs, and integrations before relying on the pack for operational or production-facing workflows.
 
-- **Detailed Property Information**: Retrieve comprehensive data for a property, including sales history, tax assessments, and physical characteristics.
-- **Address Standardization**: Verify and standardize property addresses using Fannie Mae's authoritative data.
+## Requirements
 
-### Mission Score API
+- A Coda account with permission to install and use packs
+- Any credentials required by the specific formulas or integrations you use
+- Review of formula behavior before using outputs in production or customer-facing workflows
 
-- **Mission-Oriented Lending Analysis**: Assess how a loan aligns with Fannie Mae's mission-driven goals.
-- **Score Calculation**: Generate a Mission Score based on loan characteristics to identify opportunities in underserved markets.
+## What this pack does
 
-### Income & Loan Limits APIs
+This pack is intended to support tasks such as:
 
-- **Income Limit Lookups**: Access Duty to Serve (DTS), HomeReady, and Very Low Income (VLI) limits by FIPS code or address.
-- **Conforming Loan Limits**: Fetch current and historical conventional loan limits for all U.S. counties for 1-4 unit properties.
+- domain-specific calculations and transformations
+- structured workflows inside Coda
+- automation or integration tasks related to the pack's data sources
+- analysis and operational support relevant to the pack's scope
 
-## Setup & Authentication
+## What this pack does not do
 
-This pack requires an active subscription and credentials from the Fannie Mae Developer Portal.
+This pack does not:
 
-### 1. Obtain API Credentials
+- replace a full production system for the broader domain
+- provide legal, tax, compliance, or policy advice
+- guarantee correctness for every external rule set or edge case
+- eliminate the need to independently validate important outputs
+- guarantee production readiness without testing the current code and formulas
 
-1. Register and create an account on the [Fannie Mae Developer Portal](https://developer.fanniemae.com/).
-2. Subscribe to the APIs you need (e.g., Property Data, Mission Score).
-3. Retrieve your API Key and Secret from your developer dashboard.
+## Architecture
 
-### 2. Install the Pack
+The repository should keep pack-facing code and supporting domain logic separated when the pack is large enough to justify it.
 
-1. In your Coda document, click "Packs" in the left sidebar.
-2. Search for "Fannie Mae Developer API" or install this pack directly.
-3. Click "Install".
+### Library layer
 
-### 3. Configure Authentication
+The library layer contains shared domain logic, utilities, calculations, or adapters.
 
-When prompted, enter the API Key and Secret you obtained from the Fannie Mae Developer Portal. The pack uses these credentials to securely authenticate your requests.
+### Pack layer
 
-## Formulas
+The pack layer contains the Coda-facing implementation, including pack registration, schemas, formulas, sync tables, actions, and helper code used by the pack surface.
 
-### Property Data API
+## Typical use cases
 
-#### GetPropertyData
+Examples of intended use include:
 
-Retrieves detailed property information for a given address.
+- internal operational workflows in Coda
+- domain-specific calculations or analysis
+- document automation and data enrichment
+- structured use of external APIs or datasets inside Coda
 
-**Syntax:** `GetPropertyData(street, city, state, zip)`
+## Limitations
 
-- **street**: The street address (e.g., "123 Main St").
-- **city**: The city name.
-- **state**: The two-letter state abbreviation.
-- **zip**: The 5-digit ZIP code.
+- Outputs depend on the correctness and completeness of the inputs
+- External APIs, schemas, or source systems may change over time
+- Some scenarios may require assumptions that are not enforced by the pack
+- Results should be reviewed before they are used in high-stakes workflows
 
-**Example:**
+## Development
 
+Install dependencies:
+
+```bash
+pnpm install
 ```
-=GetPropertyData("123 Main St", "Anytown", "CA", "90210")
+
+Build the project:
+
+```bash
+pnpm run build
 ```
 
-### Mission Score API
+Run tests:
 
-#### GetMissionScore
+```bash
+pnpm run test
+```
 
-Calculates the Mission Score for a loan based on its characteristics.
+Run linting:
 
-**Syntax:** `GetMissionScore(loanAmount, propertyValue, borrowerIncome, fipsCode, ...)`
+```bash
+pnpm run lint
+```
 
-- **Note**: This formula accepts a variety of parameters that define the loan scenario. Please refer to the Fannie Mae Mission Score API documentation for a full list of required inputs.
+Run type checking:
 
-### Income & Loan Limits
+```bash
+pnpm run typecheck
+```
 
-This pack includes all the formulas from the standard Fannie Mae pack for comprehensive analysis.
+Format files:
 
-- **GetIncomeLimitsByFips(fipsCode)**: Returns income limits for an 11-digit FIPS code.
-- **GetIncomeLimitsByAddress(number, street, city, state, zip)**: Returns income limits for a specific address.
-- **GetAllLoanLimits()**: Returns current loan limits for all U.S. counties.
-- **GetHistoricalLoanLimits(year)**: Fetches historical loan limits for a specific year.
-- **GetCountyLoanLimits(state, county)**: Retrieves loan limits for a specific county.
+```bash
+pnpm run format
+```
 
-## Use Cases
+Upload the pack:
 
-### Advanced Loan Underwriting
+```bash
+pnpm run upload
+```
 
-Enrich loan application files by pulling detailed property data directly into your Coda-based underwriting workflow, verifying property characteristics, and checking sales history.
+## Development notes
 
-### Portfolio Analysis & Risk Management
+- Entry point: `src/pack.ts`
+- Build: `pnpm run build`
+- Lint: `pnpm run lint`
+- Typecheck: `pnpm run typecheck`
+- Test: `pnpm run test` (mocha)
+- Upload: `pnpm run upload`
 
-Analyze a portfolio of properties by fetching up-to-date data on each asset, helping to assess risk and identify market trends.
+## Repository
 
-### Mission-Driven Lending Strategy
-
-Use the Mission Score API to identify and prioritize loans that align with your organization's mission to serve low-to-moderate-income borrowers and underserved communities.
-
-### Automated Data Verification
-
-Build workflows in Coda that automatically verify property addresses, check income eligibility, and confirm that loan amounts are within conforming limits, reducing manual data entry and errors.
-
-## Error Handling
-
-- **Authentication Errors**: Ensure your API Key and Secret are correct and that your subscription to the specific API is active in the Fannie Mae Developer Portal.
-- **Invalid Input**: Check that addresses are correctly formatted and that all required parameters for formulas are provided.
-- **API Rate Limits**: The Fannie Mae Developer APIs have rate limits. If you encounter errors related to too many requests, consider spacing out your formula calls.
+- Source: https://github.com/ramiisaac/coda_fannie-mae-developer-api
+- Issue tracking: https://github.com/ramiisaac/coda_fannie-mae-developer-api/issues
 
 ## Author
 
-Created by **Rami Isaac**  
-GitHub: [github.com/ramiisaac](https://github.com/ramiisaac)
+Rami Isaac <https://github.com/ramiisaac>
 
-## License
-
-ISC License
+Last Edited: 2026-03-26

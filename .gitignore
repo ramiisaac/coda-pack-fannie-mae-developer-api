@@ -1,73 +1,86 @@
-# Coda Platform
+# Coda Pack standard .gitignore
 
-.coda.json
-.coda-credentials.json
+# Local Coda state
 .coda
+.coda/
+.coda.json
+.coda-pack.json
+.coda-credentials.json
 
-# Dependency directories should not be committed
-
+# Dependencies
 node_modules/
+.pnpm/
+.pnpm_install/
 bower_components/
 jspm_packages/
 web_modules/
 
-# Build & Output
-
+# Build and test output
 dist/
 build/
 out/
 coverage/
+.coverage/
 .nyc_output/
-artifacts/
 _upload_build/
+artifacts/
+bundle.js
+bundle.js.map
 *.tsbuildinfo
-.pnpm_install/
+junit.xml
 
-# Logs
-
-logs/
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
-# Environment Variables
-
+# Environment and secrets
 .env
 .env.local
 .env.*.local
+.env.development.local
+.env.production.local
+.env.test.local
+*.key
+*.pem
 .npmrc
 
-# OS & Editor Specific
-
+# Editor and OS
 .DS_Store
 Thumbs.db
+Icon
 .idea/
-.vscode/
 *.suo
 *.swp
 *.swo
 *.sublime-project
 *.sublime-workspace
+*~
 
-# Framework & Tool Cache
-
+# Logs and temp
+*.log
 .cache/
 .eslintcache
 .prettiercache
-.parcel-cache
+.tmp/
+tmp/
+temp/
+logs/
+lerna-debug.log*
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Framework and tool caches
 .next/
 .nuxt/
+.parcel-cache/
+.serverless/
+.turbo/
 .docusaurus/
 .vuepress/
-.serverless/
 .fusebox/
-.turbo/
+.node_repl_history
 
-# Lockfiles
-
+# Package manager artifacts
 package-lock.json
 yarn.lock
-pnpm-lock.yaml
+
+# Misc local artifacts
+repo-descriptions-status.json
