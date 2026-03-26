@@ -121,6 +121,6 @@ pnpm run upload
 
 ## Author
 
-Rami Isaac <https://github.com/ramiisaac>
+Author: Rami Isaac <https://github.com/ramiisaac>
 
 Last Edited: 2026-03-26
