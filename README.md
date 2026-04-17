@@ -127,8 +127,8 @@ pnpm run upload
 
 ## Repository
 
-- Source: https://github.com/ramiisaac/coda_fannie-mae-developer-api
-- Issue tracking: https://github.com/ramiisaac/coda_fannie-mae-developer-api/issues
+- Source: https://github.com/ramiisaac/coda_fannie-mae-api
+- Issue tracking: https://github.com/ramiisaac/coda_fannie-mae-api/issues
 
 ## License
 

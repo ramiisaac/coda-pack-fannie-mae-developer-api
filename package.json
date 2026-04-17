@@ -1,5 +1,5 @@
 {
-  "name": "coda-fannie-mae-developer-api",
+  "name": "coda-fannie-mae-api",
   "version": "1.0.0",
   "description": "A Coda Pack for the Fannie Mae Developer API with advanced features for property data and mission score analysis",
   "author": "Rami Isaac <raisaac@icloud.com>",
@@ -56,11 +56,11 @@
   "packageManager": "pnpm@9.12.3",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ramiisaac/coda_fannie-mae-developer-api"
+    "url": "https://github.com/ramiisaac/coda_fannie-mae-api"
   },
-  "homepage": "https://github.com/ramiisaac/coda_fannie-mae-developer-api#readme",
+  "homepage": "https://github.com/ramiisaac/coda_fannie-mae-api#readme",
   "bugs": {
-    "url": "https://github.com/ramiisaac/coda_fannie-mae-developer-api/issues"
+    "url": "https://github.com/ramiisaac/coda_fannie-mae-api/issues"
   },
   "keywords": [
     "coda",
