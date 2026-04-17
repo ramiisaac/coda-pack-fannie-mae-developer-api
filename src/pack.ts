@@ -3,19 +3,88 @@ import { IncomeLimitsResponseSchema, LoanLimitsResponseSchema } from './types';
 
 export const pack = coda.newPack();
 
-pack.addNetworkDomain('fanniemae.com');
+pack.addNetworkDomain('api.fanniemae.com');
+pack.addNetworkDomain('fmsso-prod.fanniemae.com');
 
 const BASE_URL = 'https://api.fanniemae.com';
 
+const STATE_CODE_REGEX = /^[A-Z]{2}$/;
+const ZIP_CODE_REGEX = /^\d{5}(?:-\d{4})?$/;
+const FIPS_CODE_REGEX = /^\d{11}$/;
+
 pack.setUserAuthentication({
   type: coda.AuthenticationType.OAuth2ClientCredentials,
+  networkDomain: 'fmsso-prod.fanniemae.com',
   tokenUrl: 'https://fmsso-prod.fanniemae.com/as/token.oauth2',
   scopes: ['clientcredential'],
 });
 
 pack.setSystemAuthentication({
   type: coda.AuthenticationType.HeaderBearerToken,
+  networkDomain: 'api.fanniemae.com',
 });
+
+function requireNonEmptyString(value: string, label: string): string {
+  const trimmed = value.trim();
+  if (!trimmed) {
+    throw new coda.UserVisibleError(`${label} is required.`);
+  }
+  return trimmed;
+}
+
+function requireStateCode(state: string): string {
+  const normalized = requireNonEmptyString(state, 'State').toUpperCase();
+  if (!STATE_CODE_REGEX.test(normalized)) {
+    throw new coda.UserVisibleError(
+      'State must be a two-letter US state or territory code.',
+    );
+  }
+  return normalized;
+}
+
+function requireZipCode(zip: string): string {
+  const normalized = requireNonEmptyString(zip, 'ZIP code');
+  if (!ZIP_CODE_REGEX.test(normalized)) {
+    throw new coda.UserVisibleError(
+      'ZIP code must be a valid US ZIP code.',
+    );
+  }
+  return normalized;
+}
+
+function requireFipsCode(fipsCode: string): string {
+  const normalized = requireNonEmptyString(fipsCode, 'FIPS code');
+  if (!FIPS_CODE_REGEX.test(normalized)) {
+    throw new coda.UserVisibleError('FIPS code must be exactly 11 digits.');
+  }
+  return normalized;
+}
+
+function requireLoanLimitsResponse(body: unknown) {
+  if (
+    !body ||
+    typeof body !== 'object' ||
+    !Array.isArray((body as { loanLimit?: unknown }).loanLimit)
+  ) {
+    throw new coda.UserVisibleError(
+      'Loan limits service returned an invalid response.',
+    );
+  }
+  return body;
+}
+
+function requireIncomeLimitsResponse(body: unknown) {
+  if (
+    !body ||
+    typeof body !== 'object' ||
+    !Array.isArray((body as { incomeLimitsList?: unknown }).incomeLimitsList)
+  ) {
+    throw new coda.UserVisibleError(
+      'Income limits service returned an invalid response.',
+    );
+  }
+  return body;
+}
 
 async function getAccessToken(context: coda.ExecutionContext): Promise<string> {
   const response = await context.fetcher.fetch({
@@ -33,7 +102,21 @@ async function getAccessToken(context: coda.ExecutionContext): Promise<string> {
     );
   }
 
-  return response.body.access_token;
+  const accessToken =
+    response.body &&
+    typeof response.body === 'object' &&
+    typeof (response.body as { access_token?: unknown }).access_token ===
+      'string'
+      ? (response.body as { access_token: string }).access_token.trim()
+      : '';
+
+  if (!accessToken) {
+    throw new coda.UserVisibleError(
+      'Access token response did not include a usable access token.',
+    );
+  }
+
+  return accessToken;
 }
 
 // Loan Limits Formulas
@@ -59,7 +142,7 @@ pack.addFormula({
         'x-public-access-token': accessToken,
       },
     });
-    return response.body;
+    return requireLoanLimitsResponse(response.body);
   },
 });
 
@@ -89,16 +172,18 @@ pack.addFormula({
   resultType: coda.ValueType.Object,
   schema: LoanLimitsResponseSchema,
   execute: async ([state, county], context) => {
+    const normalizedState = requireStateCode(state);
+    const normalizedCounty = requireNonEmptyString(county, 'County');
     const accessToken = await getAccessToken(context);
     const response = await context.fetcher.fetch({
       method: 'GET',
-      url: `${BASE_URL}/v1/loan-limits/state/${state}/county/${county}`,
+      url: `${BASE_URL}/v1/loan-limits/state/${encodeURIComponent(normalizedState)}/county/${encodeURIComponent(normalizedCounty)}`,
       headers: {
         'Content-Type': 'application/json',
         'x-public-access-token': accessToken,
       },
     });
-    return response.body;
+    return requireLoanLimitsResponse(response.body);
   },
 });
 
@@ -123,8 +208,9 @@ pack.addFormula({
   resultType: coda.ValueType.Object,
   schema: IncomeLimitsResponseSchema,
   execute: async ([fips_code], context) => {
+    const normalizedFipsCode = requireFipsCode(fips_code);
     const accessToken = await getAccessToken(context);
-    const url = `${BASE_URL}/v1/income-limits/censustracts?fips_code=${encodeURIComponent(fips_code)}`;
+    const url = `${BASE_URL}/v1/income-limits/censustracts?fips_code=${encodeURIComponent(normalizedFipsCode)}`;
     const response = await context.fetcher.fetch({
       method: 'GET',
       url: url,
@@ -133,7 +219,7 @@ pack.addFormula({
         'x-public-access-token': accessToken,
       },
     });
-    return response.body;
+    return requireIncomeLimitsResponse(response.body);
   },
 });
 
@@ -180,13 +266,18 @@ pack.addFormula({
   resultType: coda.ValueType.Object,
   schema: IncomeLimitsResponseSchema,
   execute: async ([number, street, city, state, zip], context) => {
+    const normalizedNumber = requireNonEmptyString(number, 'Building number');
+    const normalizedStreet = requireNonEmptyString(street, 'Street');
+    const normalizedCity = requireNonEmptyString(city, 'City');
+    const normalizedState = state ? requireStateCode(state) : '';
+    const normalizedZip = requireZipCode(zip);
     const accessToken = await getAccessToken(context);
     const queryParams = Object.entries({
-      number,
-      street,
-      city,
-      state: state || '',
-      zip,
+      number: normalizedNumber,
+      street: normalizedStreet,
+      city: normalizedCity,
+      state: normalizedState,
+      zip: normalizedZip,
     })
       .map(
         ([key, value]) =>
@@ -202,6 +293,6 @@ pack.addFormula({
         'x-public-access-token': accessToken,
       },
     });
-    return response.body;
+    return requireIncomeLimitsResponse(response.body);
   },
 });

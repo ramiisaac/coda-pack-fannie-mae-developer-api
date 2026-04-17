@@ -14,6 +14,17 @@ Validate the current formulas, outputs, and integrations before relying on the p
 - Any credentials required by the specific formulas or integrations you use
 - Review of formula behavior before using outputs in production or customer-facing workflows
 
+## Reference documentation
+
+Official Fannie Mae developer documentation (not redistributed in this repository; links below point to Fannie Mae's developer portal):
+
+- Fannie Mae Developer Portal: <https://developer.fanniemae.com/>
+- Property Data API technical specifications: <https://developer.fanniemae.com/apis/property-data-api>
+- MissionScore API user guide: <https://developer.fanniemae.com/apis/missionscore-api>
+- Consolidated technology guide: <https://developer.fanniemae.com/>
+
+Consult the current versions on Fannie Mae's site; revisions supersede any PDFs previously bundled with this repository.
+
 ## What this pack does
 
 This pack is intended to support tasks such as:
@@ -118,6 +129,10 @@ pnpm run upload
 
 - Source: https://github.com/ramiisaac/coda_fannie-mae-developer-api
 - Issue tracking: https://github.com/ramiisaac/coda_fannie-mae-developer-api/issues
+
+## License
+
+[MIT](LICENSE). Copyright (c) 2026 Rami Isaac.
 
 ## Author
 

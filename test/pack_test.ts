@@ -22,7 +22,8 @@ describe('Fannie Mae Developer API Pack', () => {
 
   describe('Pack structure', () => {
     it('should have the correct network domain', () => {
-      expect(pack.networkDomains).to.include('fanniemae.com');
+      expect(pack.networkDomains).to.include('api.fanniemae.com');
+      expect(pack.networkDomains).to.include('fmsso-prod.fanniemae.com');
     });
 
     it('should use OAuth2ClientCredentials user authentication', () => {
@@ -174,6 +175,40 @@ describe('Fannie Mae Developer API Pack', () => {
         'Content-Type',
         'application/json',
       );
+    });
+
+    it('should reject invalid state codes before fetching', async () => {
+      try {
+        await executeFormulaFromPackDef(
+          pack,
+          'GetCountyLoanLimits',
+          ['Virginia', 'Arlington'],
+          context,
+        );
+        expect.fail('Expected an error to be thrown');
+      } catch (error: any) {
+        expect(error.message).to.include('two-letter');
+      }
+
+      const fetchStub = context.fetcher.fetch as sinon.SinonStub;
+      expect(fetchStub.callCount).to.equal(0);
+    });
+
+    it('should reject blank county names before fetching', async () => {
+      try {
+        await executeFormulaFromPackDef(
+          pack,
+          'GetCountyLoanLimits',
+          ['VA', '   '],
+          context,
+        );
+        expect.fail('Expected an error to be thrown');
+      } catch (error: any) {
+        expect(error.message).to.include('County is required');
+      }
+
+      const fetchStub = context.fetcher.fetch as sinon.SinonStub;
+      expect(fetchStub.callCount).to.equal(0);
     });
   });
 
@@ -332,6 +367,23 @@ describe('Fannie Mae Developer API Pack', () => {
         'mock-access-token-123',
       );
     });
+
+    it('should reject invalid FIPS codes before fetching', async () => {
+      try {
+        await executeFormulaFromPackDef(
+          pack,
+          'GetIncomeLimitsByFips',
+          ['51013'],
+          context,
+        );
+        expect.fail('Expected an error to be thrown');
+      } catch (error: any) {
+        expect(error.message).to.include('exactly 11 digits');
+      }
+
+      const fetchStub = context.fetcher.fetch as sinon.SinonStub;
+      expect(fetchStub.callCount).to.equal(0);
+    });
   });
 
   // ── GetIncomeLimitsByAddress ────────────────────────────────────────────
@@ -405,6 +457,23 @@ describe('Fannie Mae Developer API Pack', () => {
       expect(url).to.include('state=VA');
       expect(url).to.include('zip=22030');
     });
+
+    it('should reject invalid ZIP codes before fetching', async () => {
+      try {
+        await executeFormulaFromPackDef(
+          pack,
+          'GetIncomeLimitsByAddress',
+          ['500', 'Main St', 'Fairfax', 'VA', '22'],
+          context,
+        );
+        expect.fail('Expected an error to be thrown');
+      } catch (error: any) {
+        expect(error.message).to.include('valid US ZIP code');
+      }
+
+      const fetchStub = context.fetcher.fetch as sinon.SinonStub;
+      expect(fetchStub.callCount).to.equal(0);
+    });
   });
 
   // ── Error handling ─────────────────────────────────────────────────────
@@ -473,6 +542,59 @@ describe('Fannie Mae Developer API Pack', () => {
         expect.fail('Expected an error to be thrown');
       } catch (error: any) {
         expect(error.message).to.include('ECONNREFUSED');
+      }
+    });
+
+    it('should throw UserVisibleError when token response omits access token', async () => {
+      const fetchStub = context.fetcher.fetch as sinon.SinonStub;
+      fetchStub.onFirstCall().resolves(
+        newJsonFetchResponse({
+          token_type: 'Bearer',
+          expires_in: 3600,
+        }),
+      );
+
+      try {
+        await executeFormulaFromPackDef(pack, 'GetAllLoanLimits', [], context);
+        expect.fail('Expected an error to be thrown');
+      } catch (error: any) {
+        expect(error.message).to.include('usable access token');
+      }
+    });
+
+    it('should throw UserVisibleError on malformed loan limit responses', async () => {
+      stubTokenAndApi({
+        loanLimit: null,
+      });
+
+      try {
+        await executeFormulaFromPackDef(
+          pack,
+          'GetCountyLoanLimits',
+          ['VA', 'Arlington'],
+          context,
+        );
+        expect.fail('Expected an error to be thrown');
+      } catch (error: any) {
+        expect(error.message).to.include('Loan limits service returned');
+      }
+    });
+
+    it('should throw UserVisibleError on malformed income limit responses', async () => {
+      stubTokenAndApi({
+        incomeLimitsList: null,
+      });
+
+      try {
+        await executeFormulaFromPackDef(
+          pack,
+          'GetIncomeLimitsByAddress',
+          ['1100', 'Wilson Blvd', 'Arlington', 'VA', '22209'],
+          context,
+        );
+        expect.fail('Expected an error to be thrown');
+      } catch (error: any) {
+        expect(error.message).to.include('Income limits service returned');
       }
     });
   });
