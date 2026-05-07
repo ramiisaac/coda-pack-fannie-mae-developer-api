@@ -84,3 +84,6 @@ yarn.lock
 
 # Misc local artifacts
 repo-descriptions-status.json
+Icon?
+AGENTS.md
+.github/copilot-instructions.md

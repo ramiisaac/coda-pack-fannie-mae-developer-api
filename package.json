@@ -9,17 +9,15 @@
   "scripts": {
     "build": "mkdir -p dist && coda build src/pack.ts -o dist/pack.js --intermediateOutputDirectory ./dist/pack.js/intermediate",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint 'src/**/*.ts'",
-    "lint:fix": "eslint 'src/**/*.ts' --fix",
-    "format": "prettier --write 'src/**/*.{ts,tsx,js,jsx,json,md}'",
-    "format:check": "prettier --check 'src/**/*.{ts,tsx,js,jsx,json,md}'",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "test": "mocha",
     "coda:build": "coda build src/pack.ts",
     "coda:validate": "coda validate src/pack.ts",
     "coda:upload": "coda upload src/pack.ts",
-    "coda:release": "coda release src/pack.ts",
-    "deploy": "coda upload dist/pack.js",
-    "upload": "coda upload dist/pack.js"
+    "coda:release": "coda release src/pack.ts"
   },
   "dependencies": {
     "@codahq/packs-sdk": "^1.13.3",
