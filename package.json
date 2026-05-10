@@ -1,7 +1,7 @@
 {
   "name": "coda-fannie-mae-developer-api",
   "version": "12.0.0",
-  "description": "A Coda Pack for the Fannie Mae Developer API with advanced features for property data and mission score analysis",
+  "description": "Fannie Mae Developer API pack for Coda - OAuth-authenticated access to Fannie Mae developer-portal APIs for property data and loan limits",
   "author": "Rami Isaac <raisaac@icloud.com>",
   "license": "MIT",
   "main": "src/pack.ts",
