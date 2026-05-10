@@ -1,5 +1,5 @@
 {
-  "name": "coda-fannie-mae-developer-api",
+  "name": "coda-pack-fannie-mae-developer-api",
   "version": "12.0.0",
   "description": "Fannie Mae Developer API pack for Coda - OAuth-authenticated access to Fannie Mae developer-portal APIs for property data and loan limits",
   "author": "Rami Isaac <raisaac@icloud.com>",
@@ -57,11 +57,11 @@
   "packageManager": "pnpm@9.12.3",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ramiisaac/coda_fannie-mae-developer-api.git"
+    "url": "https://github.com/ramiisaac/coda-pack-fannie-mae-developer-api.git"
   },
-  "homepage": "https://github.com/ramiisaac/coda_fannie-mae-developer-api#readme",
+  "homepage": "https://github.com/ramiisaac/coda-pack-fannie-mae-developer-api#readme",
   "bugs": {
-    "url": "https://github.com/ramiisaac/coda_fannie-mae-developer-api/issues"
+    "url": "https://github.com/ramiisaac/coda-pack-fannie-mae-developer-api/issues"
   },
   "keywords": [
     "coda",

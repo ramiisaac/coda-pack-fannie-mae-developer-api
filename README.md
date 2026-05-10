@@ -13,7 +13,7 @@ Fannie Mae Developer API is the developer-portal-grade Coda pack for the Fannie 
 
 This pack lives in `groups/coda-fannie-mae/` next to `coda_fannie-mae-loan-limits`. They wrap overlapping endpoints but differ on auth and response shape:
 
-- **`coda_fannie-mae-developer-api`** (this pack): OAuth 2.0 client-credentials against `fmsso-prod.fanniemae.com`; calls API with `x-public-access-token` header; returns developer-portal envelopes; production-oriented.
+- **`coda-pack-fannie-mae-developer-api`** (this pack): OAuth 2.0 client-credentials against `fmsso-prod.fanniemae.com`; calls API with `x-public-access-token` header; returns developer-portal envelopes; production-oriented.
 - **`coda_fannie-mae-loan-limits`** (sibling): user pastes a static bearer token; sends `Authorization: Bearer …`; returns the lighter-weight raw response shapes.
 
 If you have developer-portal client credentials, prefer this pack. Use `coda_fannie-mae-loan-limits` only when you have a pre-issued bearer token and no client credentials.
@@ -45,12 +45,12 @@ Network domains: `api.fanniemae.com` and `fmsso-prod.fanniemae.com` (token endpo
 
 ## Formulas
 
-| Name                       | Type    | Description                                                                       | Inputs                                              | Returns                                       |
-| -------------------------- | ------- | --------------------------------------------------------------------------------- | --------------------------------------------------- | --------------------------------------------- |
-| `GetAllLoanLimits`         | Formula | Returns current loan limits for every supported US county (entire dataset).       | (none)                                              | `LoanLimitsResponseSchema` (`{ loanLimit: [] }`) |
-| `GetCountyLoanLimits`      | Formula | Returns loan limits for a specific county.                                        | `state` (two-letter), `county`                      | `LoanLimitsResponseSchema`                    |
-| `GetIncomeLimitsByFips`    | Formula | Returns income limits for a single census tract.                                  | `fips_code` (11 digits)                             | `IncomeLimitsResponseSchema` (`{ incomeLimitsList: [] }`) |
-| `GetIncomeLimitsByAddress` | Formula | Returns income limits for a property looked up by address.                        | `number`, `street`, `city`, `state` (optional), `zip` | `IncomeLimitsResponseSchema`                  |
+| Name                       | Type    | Description                                                                 | Inputs                                                | Returns                                                   |
+| -------------------------- | ------- | --------------------------------------------------------------------------- | ----------------------------------------------------- | --------------------------------------------------------- |
+| `GetAllLoanLimits`         | Formula | Returns current loan limits for every supported US county (entire dataset). | (none)                                                | `LoanLimitsResponseSchema` (`{ loanLimit: [] }`)          |
+| `GetCountyLoanLimits`      | Formula | Returns loan limits for a specific county.                                  | `state` (two-letter), `county`                        | `LoanLimitsResponseSchema`                                |
+| `GetIncomeLimitsByFips`    | Formula | Returns income limits for a single census tract.                            | `fips_code` (11 digits)                               | `IncomeLimitsResponseSchema` (`{ incomeLimitsList: [] }`) |
+| `GetIncomeLimitsByAddress` | Formula | Returns income limits for a property looked up by address.                  | `number`, `street`, `city`, `state` (optional), `zip` | `IncomeLimitsResponseSchema`                              |
 
 ## Example usage
 
@@ -67,7 +67,7 @@ Network domains: `api.fanniemae.com` and `fmsso-prod.fanniemae.com` (token endpo
 
 ## Limitations
 
-- Both client credentials *and* the system bearer-token shim are required by Coda's auth model — you cannot remove either without redesigning the pack.
+- Both client credentials _and_ the system bearer-token shim are required by Coda's auth model — you cannot remove either without redesigning the pack.
 - The pack only whitelists the Fannie Mae production domains; sandbox/test environments are not reachable.
 - Inputs must conform to the underlying API's expectations (state two-letter, ZIP 5 or 5+4, FIPS 11 digits) or the pack throws a user-visible error before calling the API.
 - Responses are returned with the shapes defined in `src/types.ts`; if Fannie Mae changes the envelope, the formulas raise a `… service returned an invalid response.` error.
@@ -75,14 +75,14 @@ Network domains: `api.fanniemae.com` and `fmsso-prod.fanniemae.com` (token endpo
 
 ## Troubleshooting
 
-| Problem                                            | Likely cause                                                            | Resolution                                                                       |
-| -------------------------------------------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `Failed to obtain access token: <status>`          | Client credentials wrong, revoked, or token endpoint returned non-200   | Re-issue credentials in the Fannie Mae developer portal and reconnect.           |
-| `Access token response did not include a usable access token.` | Token endpoint returned an unexpected payload                  | Check Fannie Mae status; verify the application is approved for the requested scope. |
-| `State must be a two-letter US state or territory code.` | State passed lowercase or as a full name                          | Use the two-letter uppercase USPS code.                                          |
-| `ZIP code must be a valid US ZIP code.`            | ZIP not in `12345` or `12345-6789` form                                 | Reformat the ZIP before calling.                                                 |
-| `FIPS code must be exactly 11 digits.`             | FIPS input wrong length or contains non-digit chars                     | Pad / trim to exactly 11 digits.                                                 |
-| `Loan limits service returned an invalid response.` / `Income limits service returned an invalid response.` | Upstream returned a payload without the expected envelope | Retry; if persistent, file an issue with the request/response details. |
+| Problem                                                                                                     | Likely cause                                                          | Resolution                                                                           |
+| ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `Failed to obtain access token: <status>`                                                                   | Client credentials wrong, revoked, or token endpoint returned non-200 | Re-issue credentials in the Fannie Mae developer portal and reconnect.               |
+| `Access token response did not include a usable access token.`                                              | Token endpoint returned an unexpected payload                         | Check Fannie Mae status; verify the application is approved for the requested scope. |
+| `State must be a two-letter US state or territory code.`                                                    | State passed lowercase or as a full name                              | Use the two-letter uppercase USPS code.                                              |
+| `ZIP code must be a valid US ZIP code.`                                                                     | ZIP not in `12345` or `12345-6789` form                               | Reformat the ZIP before calling.                                                     |
+| `FIPS code must be exactly 11 digits.`                                                                      | FIPS input wrong length or contains non-digit chars                   | Pad / trim to exactly 11 digits.                                                     |
+| `Loan limits service returned an invalid response.` / `Income limits service returned an invalid response.` | Upstream returned a payload without the expected envelope             | Retry; if persistent, file an issue with the request/response details.               |
 
 ## Development notes
 
@@ -97,8 +97,8 @@ Network domains: `api.fanniemae.com` and `fmsso-prod.fanniemae.com` (token endpo
 
 ## Repository
 
-- Source: <https://github.com/ramiisaac/coda_fannie-mae-developer-api>
-- Issue tracking: <https://github.com/ramiisaac/coda_fannie-mae-developer-api/issues>
+- Source: <https://github.com/ramiisaac/coda-pack-fannie-mae-developer-api>
+- Issue tracking: <https://github.com/ramiisaac/coda-pack-fannie-mae-developer-api/issues>
 
 ## License
 
