@@ -13,7 +13,7 @@ Fannie Mae API is the developer-portal-grade Coda pack for the Fannie Mae public
 
 This pack lives in `groups/coda-fannie-mae/` next to `coda_fannie-mae`. They wrap overlapping endpoints but differ on auth and response shape:
 
-- **`coda_fannie-mae-api`** (this pack): OAuth 2.0 client-credentials against `fmsso-prod.fanniemae.com`; calls API with `x-public-access-token` header; returns developer-portal envelopes; production-oriented.
+- **`coda_fannie-mae-developer-api`** (this pack): OAuth 2.0 client-credentials against `fmsso-prod.fanniemae.com`; calls API with `x-public-access-token` header; returns developer-portal envelopes; production-oriented.
 - **`coda_fannie-mae`** (sibling): user pastes a static bearer token; sends `Authorization: Bearer …`; returns the lighter-weight raw response shapes.
 
 If you have developer-portal client credentials, prefer this pack. Use `coda_fannie-mae` only when you have a pre-issued bearer token and no client credentials.
@@ -97,8 +97,8 @@ Network domains: `api.fanniemae.com` and `fmsso-prod.fanniemae.com` (token endpo
 
 ## Repository
 
-- Source: <https://github.com/ramiisaac/coda_fannie-mae-api>
-- Issue tracking: <https://github.com/ramiisaac/coda_fannie-mae-api/issues>
+- Source: <https://github.com/ramiisaac/coda_fannie-mae-developer-api>
+- Issue tracking: <https://github.com/ramiisaac/coda_fannie-mae-developer-api/issues>
 
 ## License
 
