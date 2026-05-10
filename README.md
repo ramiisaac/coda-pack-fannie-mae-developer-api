@@ -6,17 +6,17 @@ Fannie Mae Developer API is the developer-portal-grade Coda pack for the Fannie 
 
 - Purpose: Call the Fannie Mae developer-portal income-limits and loan-limits endpoints from Coda using OAuth client credentials.
 - Inputs: Two-letter state codes, county names, US property addresses, or 11-digit FIPS census-tract codes.
-- Outputs: Developer-portal response envelopes — `LoanLimitsResponseSchema` (with `loanLimit` array) and `IncomeLimitsResponseSchema` (with `incomeLimitsList` array).
+- Outputs: Developer-portal response envelopes -- `LoanLimitsResponseSchema` (with `loanLimit` array) and `IncomeLimitsResponseSchema` (with `incomeLimitsList` array).
 - Audience: Mortgage analysts and Coda authors with Fannie Mae developer-portal credentials who want production-ready access against the official OAuth flow.
 
 ## Family
 
-This pack lives in `groups/coda-fannie-mae/` next to `coda_fannie-mae-loan-limits`. They wrap overlapping endpoints but differ on auth and response shape:
+This pack lives in `groups/coda-fannie-mae/` next to `coda-pack-fannie-mae-loan-limits`. They wrap overlapping endpoints but differ on auth and response shape:
 
 - **`coda-pack-fannie-mae-developer-api`** (this pack): OAuth 2.0 client-credentials against `fmsso-prod.fanniemae.com`; calls API with `x-public-access-token` header; returns developer-portal envelopes; production-oriented.
-- **`coda_fannie-mae-loan-limits`** (sibling): user pastes a static bearer token; sends `Authorization: Bearer …`; returns the lighter-weight raw response shapes.
+- **`coda-pack-fannie-mae-loan-limits`** (sibling): user pastes a static bearer token; sends `Authorization: Bearer …`; returns the lighter-weight raw response shapes.
 
-If you have developer-portal client credentials, prefer this pack. Use `coda_fannie-mae-loan-limits` only when you have a pre-issued bearer token and no client credentials.
+If you have developer-portal client credentials, prefer this pack. Use `coda-pack-fannie-mae-loan-limits` only when you have a pre-issued bearer token and no client credentials.
 
 ## Requirements
 
@@ -31,7 +31,7 @@ If you have developer-portal client credentials, prefer this pack. Use `coda_fan
 1. Open the Coda doc where you want the pack installed.
 2. Open the Pack panel and search for **Fannie Mae Developer API**.
 3. Install the pack and connect an account with your Fannie Mae developer-portal client ID and secret.
-4. Reference any formula by name — for example `=GetCountyLoanLimits("VA", "Arlington")`.
+4. Reference any formula by name -- for example `=GetCountyLoanLimits("VA", "Arlington")`.
 
 ## Authentication
 
@@ -67,11 +67,11 @@ Network domains: `api.fanniemae.com` and `fmsso-prod.fanniemae.com` (token endpo
 
 ## Limitations
 
-- Both client credentials _and_ the system bearer-token shim are required by Coda's auth model — you cannot remove either without redesigning the pack.
+- Both client credentials _and_ the system bearer-token shim are required by Coda's auth model -- you cannot remove either without redesigning the pack.
 - The pack only whitelists the Fannie Mae production domains; sandbox/test environments are not reachable.
 - Inputs must conform to the underlying API's expectations (state two-letter, ZIP 5 or 5+4, FIPS 11 digits) or the pack throws a user-visible error before calling the API.
 - Responses are returned with the shapes defined in `src/types.ts`; if Fannie Mae changes the envelope, the formulas raise a `… service returned an invalid response.` error.
-- For lighter-weight, single-token usage prefer the sibling `coda_fannie-mae-loan-limits` pack.
+- For lighter-weight, single-token usage prefer the sibling `coda-pack-fannie-mae-loan-limits` pack.
 
 ## Troubleshooting
 
@@ -102,8 +102,8 @@ Network domains: `api.fanniemae.com` and `fmsso-prod.fanniemae.com` (token endpo
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT -- see [LICENSE](LICENSE).
 
 ## Author
 
-Rami Isaac <raisaac@icloud.com> — <https://github.com/ramiisaac>
+Rami Isaac <raisaac@icloud.com> -- <https://github.com/ramiisaac>
