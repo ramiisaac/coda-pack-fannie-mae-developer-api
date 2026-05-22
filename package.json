@@ -28,7 +28,7 @@
     "@esri/arcgis-rest-portal": "^4.10.2",
     "@esri/arcgis-rest-request": "^4.10.2",
     "@esri/arcgis-rest-routing": "^4.10.2",
-    "axios": "^1.15.0"
+    "axios": "^1.15.2"
   },
   "devDependencies": {
     "@eslint/js": "^9.14.0",
